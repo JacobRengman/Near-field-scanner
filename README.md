@@ -152,5 +152,7 @@ the Free Software Foundation, either version 2 of the License, or
 
 - **Embedded Software**: Stefan Petersen ([www.spe.ciellt.se](https://www.spe.ciellt.se/))
 
+- **Special thanks**: Erik Von Keyserlingk (https://www.linkedin.com/in/erik-von-keyserlingk-6947a113a/)
+
 Pull requests are welcome! If you write a driver module for an additional spectrum analyzer model, please place it in the `hardware/` folder and submit a PR.
 

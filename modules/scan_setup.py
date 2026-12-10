@@ -345,7 +345,8 @@ def scan_setup(root_frame):
 Jacob Rengman, <https://www.irr.se>, Initial author and EMC expert
 Göran Nordahl, <https://www.lohmega.com>, Background research and inspiration
 Stefan Petersen, <https://www.spe.ciellt.se>, Embedded software expert
-Trimble Sweden AB, <https://www.trimble.com>"""
+Trimble Sweden AB, <https://www.trimble.com>
+Erik Von Keyserlingk, <https://www.linkedin.com/in/erik-von-keyserlingk-6947a113a/>, Special thanks"""
 # Add your own information here (at the end) if you wish to be credited before making a pull request
         credits_text.grid(row=2, column=0, padx=5, pady=5, sticky='n')
         credits_text.insert(tk.END, contributors_str)
