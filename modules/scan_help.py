@@ -16,7 +16,8 @@
 # This is the near field scanner application interactive help module.
 # Help can be invoked at anytime by pressing F1. The help shown will
 # depend on which Notebook tab that is active. Help is not available
-# when modules are executed in stand alone mode.
+# when modules are executed in stand alone mode and the help module
+# can't be tested stand alone either.
 
 import os
 import sys
@@ -340,3 +341,8 @@ def populate_help_content(text, tab_index):
             "* Save image: Saves the window content as a screen shot.\n\n",
             "body",
         )
+
+if __name__ == "__main__": # Standalone init and enable for manual control
+    import time
+    print("The scan_help.py module can't be tested stand alone.")
+    time.sleep(3)
