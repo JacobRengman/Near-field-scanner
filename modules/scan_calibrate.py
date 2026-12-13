@@ -409,38 +409,38 @@ def save_calibration():
 
     with open("scan_config.py", "w") as f:
         f.write("app_version =      \"" + cfg.app_version + "\"\n") # Application version string
-        f.write("scanner_comport =  \"" + str(cfg.scanner_comport)+"\"\n")
-        f.write("sa_model =         \"" + str(cfg.sa_model)+"\"\n")
-        f.write("sa_address =       \"" + str(cfg.sa_address)+"\"\n") # 320 is maximum
-        f.write("proj_name_path =   \"" + str(cfg.proj_name_path)+"\"\n") # 150 is maximum
-        f.write("image_path =       \"" + cfg.image_path+"\"\n")
+        f.write("scanner_comport =  \"" + str(cfg.scanner_comport)+"\"\n") # Currently configured COM port to scanner
+        f.write("sa_model =         \"" + str(cfg.sa_model)+"\"\n") # Currently configured spectrum analyzer model
+        f.write("sa_address =       \"" + str(cfg.sa_address)+"\"\n") # VISA address or COM port to spectrum analyzer
+        f.write("proj_name_path =   \"" + str(cfg.proj_name_path)+"\"\n") # 
+        f.write("image_path =       \"" + cfg.image_path+"\"\n") # Background PCB image
         f.write("image =            []\n")
-        f.write("no_of_calpoints =  " + str(cfg.no_of_calpoints)+"\n") # mm/step in X-direction
-        f.write("x_img =            " + str(cfg.x_img)+"\n") # image cal coordinates X-axis 
-        f.write("y_img =            " + str(cfg.y_img)+"\n") # image cal coordinates Y-axis
-        f.write("x_scan =           " + str(cfg.x_scan)+"\n") # scanner cal coordinates X-axis
-        f.write("y_scan =           " + str(cfg.y_scan)+"\n") # scanner cal coordinates Y-axis
-        f.write("scanfile1_path =   \"" + str(cfg.scanfile1_path)+"\"\n") # scanner cal coordinates X-axis
-        f.write("scanfile2_path =   \"" + str(cfg.scanfile2_path)+"\"\n") # scanner cal coordinates Y-axis
-        f.write("total_points =     " + str(cfg.total_points)+"\n") # scanner cal coordinates Y-axis
-        f.write("x_start =          " + str(cfg.x_start)+"\n") # scanner cal coordinates Y-axis
-        f.write("y_start =          " + str(cfg.y_start)+"\n") # scanner cal coordinates Y-axis
-        f.write("x_stop =           " + str(cfg.x_stop)+"\n") # scanner cal coordinates Y-axis
-        f.write("y_stop =           " + str(cfg.y_stop)+"\n") # scanner cal coordinates Y-axis
-        f.write("x_step =           " + str(cfg.x_step)+"\n") # scanner cal coordinates Y-axis
-        f.write("y_step =           " + str(cfg.y_step)+"\n") # scanner cal coordinates Y-axis
-        f.write("start_freq =       " + str(cfg.start_freq)+"\n") # start frequency 
-        f.write("stop_freq =        " + str(cfg.stop_freq)+"\n") # stop frequency
+        f.write("no_of_calpoints =  " + str(cfg.no_of_calpoints)+"\n") # Number of calibrated points in the background image
+        f.write("x_img =            " + str(cfg.x_img)+"\n") # List of the calibration points X-coordinates in the image (pixels)
+        f.write("y_img =            " + str(cfg.y_img)+"\n") # List of the calibration points Y-coordinates in the image (pixels)
+        f.write("x_scan =           " + str(cfg.x_scan)+"\n") # List of the calibration points X-coordinates in the reality (mm)
+        f.write("y_scan =           " + str(cfg.y_scan)+"\n") # List of the calibration points Y-coordinates in the reality (mm)
+        f.write("scanfile1_path =   \"" + str(cfg.scanfile1_path)+"\"\n") # Data file #1 name
+        f.write("scanfile2_path =   \"" + str(cfg.scanfile2_path)+"\"\n") # Data file #2 name (perpendicular data)
+        f.write("total_points =     " + str(cfg.total_points)+"\n") # Number of points to be measured or that has been measured
+        f.write("x_start =          " + str(cfg.x_start)+"\n") # Start coordinate for the measurement (mm)
+        f.write("y_start =          " + str(cfg.y_start)+"\n") # Start coordinate for the measurement (mm)
+        f.write("x_stop =           " + str(cfg.x_stop)+"\n") # Stop coordinate for the measurement (mm)
+        f.write("y_stop =           " + str(cfg.y_stop)+"\n") # Stop coordinate for the measurement (mm)
+        f.write("x_step =           " + str(cfg.x_step)+"\n") # Measurement step in X direction (mm/step)
+        f.write("y_step =           " + str(cfg.y_step)+"\n") # Measurement step in Y direction (mm/step)
+        f.write("start_freq =       " + str(cfg.start_freq)+"\n") # start frequency (Hz)
+        f.write("stop_freq =        " + str(cfg.stop_freq)+"\n") # stop frequency (Hz)
         f.write("points =           " + str(cfg.points)+"\n") # number of points in spectrum to measure 
         f.write("average =          " + str(cfg.average)+"\n") # number of measurements to average
         f.write("rbw =              " + str(cfg.rbw)+"\n") # resolution bandwidth
-        f.write("rbw_auto =         " + str(cfg.rbw_auto)+"\n") # resolution bandwidth auto (0 or 1)
-        f.write("sweep_time =       " + str(cfg.sweep_time)+"\n") # Sweep time
-        f.write("peak_detector =    " + str(cfg.peak_detector)+"\n") # Peak detector receiver
+        f.write("rbw_auto =         " + str(cfg.rbw_auto)+"\n") # resolution bandwidth auto (0=manual or 1=auto)
+        f.write("sweep_time =       " + str(cfg.sweep_time)+"\n") # Sweep time (s)
+        f.write("peak_detector =    " + str(cfg.peak_detector)+"\n") # Peak detector receiver (0 = disabled or 1 = enabled)
         f.write("max_hold =         " + str(cfg.max_hold)+"\n") # Max hold receiver for time intermittent agressors
         f.write("freq_lst =         []\n") # list containing frequencies for measured scan points
         f.write("R =                []\n") # Measured data for all spatial and frequency points
-        f.write("S =                []\n") # Measured data for all spatial and frequency points
+        f.write("S =                []\n") # Measured data for all spatial and frequency points (perpendicular data)
 
 # ****************************************************************************************************
 #  # This is the main routine in the scan_calibrate module that calibrates the layout image
